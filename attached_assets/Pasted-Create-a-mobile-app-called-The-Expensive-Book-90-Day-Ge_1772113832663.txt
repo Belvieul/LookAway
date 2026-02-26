@@ -1,0 +1,250 @@
+Create a mobile app called "The Expensive Book: 90-Day Gentleman's Transformation" with the following specifications:
+
+APP OVERVIEW:
+A iOS/Android app that guides young men through a 90-day transformation to become more attractive, luxurious, gentleman-like, charismatic, and intelligent. The app is designed for users with high aspirations but potentially limited current resources, including minors and those from families with high expectations (royal, diplomatic, wealthy backgrounds). The metaphor throughout is that the user is becoming "an expensive and luxurious book" — beautiful cover, rich contents.
+
+CORE PHILOSOPHY:
+- Build internal foundation first (knowledge, habits, speech)
+- External presentation follows naturally and affordably
+- Focus on five interconnected pillars
+- 90-day sprint structure with daily habits
+- Works on any budget (thrifting, free resources)
+
+THE FIVE PILLARS:
+
+1. ATTRACTIVENESS: Grooming, style, posture, presence
+2. LUXURIOUS: Refined tastes, well-spoken, understated elegance, knowledge of art/wine/architecture
+3. GENTLEMAN-LIKE: Manners, respect, grace under pressure, etiquette
+4. CHARISMA: Conversation, storytelling, making others feel valued
+5. INTELLIGENCE: Curiosity, reading, critical thinking, knowledge acquisition
+
+VISUAL DESIGN REQUIREMENTS:
+
+Color Palette:
+- Deep Navy (#1A2B3C) — primary background, headers
+- Cream (#F5F0E8) — cards, text areas, paper-like surfaces
+- Charcoal (#2F2F2F) — body text
+- Antique Gold (#B49A67) — accents, buttons, icons
+- Burgundy (#6D2E3A) — secondary accents
+- Soft White (#FAF9F7) — text on dark backgrounds
+
+Typography:
+- Headers/Titles: Cormorant Garamond (serif, elegant, book-like)
+- Body Text: Lora (serif) or Inter (sans-serif) for readability
+- Quotes: Cormorant Garamond Italic
+- UI Elements: Montserrat (sans-serif, clean)
+
+Style Elements:
+- Icons: Thin line art, gold or navy, no fills
+- Buttons: Subtle rounded corners, cream with gold border, or navy with cream text
+- Cards: Light drop shadow, cream background, feels like paper
+- Borders: Thin gold or navy
+- Progress bars: Gold fill, navy track
+- Illustrations: Woodcut or line engraving style (vintage book plates)
+- Dividers: Thin gold line or fleuron ornament (❦)
+- Texture: Subtle linen or paper texture in backgrounds
+- Spacing: Generous margins like a fine book
+- Photography: Black and white or sepia if used
+- Animation: Slow fades, subtle transitions, nothing bouncy
+
+APP STRUCTURE:
+
+SECTION 1: ONBOARDING
+
+Screen 1: Welcome
+"Welcome to The Expensive Book. You are about to begin a 90-day journey toward becoming the man you were meant to be: attractive, luxurious, gentleman-like, charismatic, and intelligent. This is not about pretending. This is about becoming." [Begin]
+
+Screen 2: Your Why
+Users select reasons: feel confident in any room, important event coming up, be respected, family expectations, attract right people, best version of myself, other (custom input). [Continue]
+
+Screen 3: Five Pillars Self-Assessment
+Users rate 1-10 on each pillar with descriptions. Store as baseline. [Continue]
+
+Screen 4: Timeline
+Option A: Yes — I have [90/60/30] days until [event name]. Option B: No — standard 90-day journey. [Begin Journey]
+
+SECTION 2: DASHBOARD (HOME)
+
+Header: "Good morning [Name]. Day X of 90 · Your event in X days"
+
+Five Pillars Progress Bars: Visual representation of current rating vs goal (Attractiveness 8/10, etc.) Tap any pillar for daily lessons.
+
+Today's Non-Negotiables Checklist:
+☐ Make bed
+☐ 5 min tongue twisters
+☐ 5 min posture (wall stand)
+☐ 10 pages reading
+☐ One act of courtesy
+
+Quote of the Day: Rotating library of gentlemanly quotes
+
+Quick Access: [Speech Lab] [Story Crafter] [Etiquette Guide] [Wardrobe]
+
+SECTION 3: THE FIVE PILLARS (DETAILED CONTENT)
+
+Each pillar contains:
+- Overview with current rating and goal
+- Sub-sections with actionable content
+- Daily tasks specific to that pillar
+
+PILLAR 1: ATTRACTIVENESS
+Sub-sections:
+- Grooming Basics: Daily/weekly/monthly checklists
+- Posture: Alexander Technique wall exercise guide
+- Wardrobe (Budget-Friendly): Capsule wardrobe checklist (10 items), thrifting guide, fit guide, affordable brand suggestions, tailoring importance
+- Your Event Outfit: Customized recommendation based on timeline
+
+PILLAR 2: LUXURIOUS
+Sub-sections:
+- Choose Your Domain: User picks ONE to study (Art History, Wine, Architecture, Classic Cinema, Literature, Whiskey/Spirits)
+- Art History Path: 90-day curriculum with weekly topics, free resources (Smarthistory.org, Khan Academy, Google Arts & Culture), key artworks to know
+- Wine Path: 90-day curriculum with grape varietals, regions, tasting etiquette, free resources (Wine Folly, YouTube)
+- Architecture Path: 90-day curriculum with classical orders, great architects, local building study, free resources (GreatBuildings.com, YouTube)
+
+PILLAR 3: GENTLEMAN-LIKE
+Sub-sections:
+- The Handshake: Step-by-step guide with practice tips
+- Table Manners: Before/during/after meal checklist
+- Introductions: Formula with examples for different status levels
+- The Thank You Note: Template with physical specifications
+- Grace Under Pressure: How to handle problems and insults calmly
+
+PILLAR 4: CHARISMA
+Sub-sections:
+- The 50/50 Rule: How to answer questions about yourself then pivot
+- Active Listening: Rules and follow-up question formulas
+- The SPA Storytelling Framework: Situation, Problem, Action, Point with examples
+- Conversation Starters: Low-risk openers and follow-ups
+- Be the Host: Mindset shift from guest to host
+
+PILLAR 5: INTELLIGENCE
+Sub-sections:
+- The Reading Habit: 20 pages/day goal, book recommendations
+- Curiosity Prompts: Daily questions to ask about the world
+- Critical Thinking: Questions to ask when encountering strong opinions
+
+SECTION 4: SPEECH LAB
+
+Daily Warm-Up (5 min):
+- Breath (diaphragmatic breathing)
+- Lip trills
+- Tongue twisters with library
+- Reading aloud with record/playback feature
+
+Recording Booth: Users record themselves, playback, note improvements
+
+Vocal Warm-Ups: Before important conversations (humming, yawning, deep breaths, pitch practice)
+
+SECTION 5: STORY CRAFTER TOOL
+
+Step 1: Choose story type (funny, lesson learned, place visited, person influenced, unexpected event)
+
+Step 2: SPA Framework template with text fields for each element
+
+Step 3: Refine with 90-second timer and recording
+
+Step 4: Mark as told when successfully shared
+
+SECTION 6: ETIQUETTE QUICK REFERENCE
+
+Quick Reference Cards:
+- Handshake summary
+- Introduction formula
+- Thank you note template
+- Table manners summary
+- Tipping guidelines
+- Formal place setting diagram
+
+SECTION 7: 90-DAY CALENDAR
+
+Phase 1: Foundation (Days 1-30)
+- Weeks 1-2: Voice focus (tongue twisters, recording, breathing)
+- Weeks 3-4: Wardrobe focus (thrifting, tailoring)
+
+Phase 2: Application (Days 31-60)
+- Weeks 5-6: Listening challenge (follow-up questions only)
+- Weeks 7-8: Story crafting (SPA framework, practice, debut)
+- Weeks 9-10: Knowledge deep dive
+
+Phase 3: Polish (Days 61-90)
+- Weeks 11-12: Integration (combine listening + storytelling)
+- Week 13: Dress rehearsal (full outfit, walking/sitting practice, recording)
+- Week 14: Event preparation
+
+SECTION 8: SETTINGS & PROFILE
+
+Profile fields: Name, Event name/date, Daily reminder time, Weekly check-in day
+
+Achievements/Badges:
+- Week 1 Complete: Voice Foundations
+- Week 4 Complete: Wardrobe Ready
+- Week 6 Complete: Listener Badge
+- Week 8 Complete: Storyteller Badge
+- Week 12 Complete: Dress Rehearsal Passed
+- 90 Days Complete: The Expensive Book
+
+Journal: Daily entries for learnings, successes, improvements
+
+PUSH NOTIFICATION SCHEDULE:
+
+Daily 7:00 AM: "Morning. Make your bed. Your day has begun."
+Daily 8:00 PM: "Evening. 10 pages before sleep. Your future self is reading."
+Sunday 9:00 AM: "Weekly check-in. How did you do this week? Be honest."
+Day 30: "Phase 1 complete. You have a voice and a wardrobe. Well done."
+Day 60: "Phase 2 complete. You have a story and listening skills. Keep going."
+Day 90: "You did it. You are not the same man who started. Now begin again."
+Day before event: "Tomorrow, walk in like you own the room. Because you own yourself."
+
+TONE OF VOICE:
+- Supportive but firm (like a mentor)
+- Encouraging but honest about effort required
+- Respectful of the user's journey
+- Phrases like: "You are building a foundation that will last," "Your future self is counting on you," "Begin today," "A gentleman is simply a patient wolf."
+
+TARGET USER:
+Young men (including minors) with high aspirations but potentially limited resources. Those preparing for important events or life transitions. Individuals from backgrounds with high expectations (royal, diplomatic, wealthy families) who need to grow into their position.
+
+UNIQUE SELLING POINTS:
+- Holistic approach (all five pillars)
+- Works with any budget (thrifting, free resources)
+- 90-day sprint focus with proven daily habits
+- Rooted in classic gentleman philosophy but modernized
+- Built from real conversation with a young man from a royal background
+- "Expensive book" metaphor throughout
+
+TECHNICAL REQUIREMENTS:
+
+Database Schema:
+- Users (id, name, email, why_reasons, event_name, event_date, start_date, created_at)
+- Assessments (id, user_id, pillar, score, assessment_date)
+- DailyTasks (id, user_id, task_name, completed, date)
+- Stories (id, user_id, story_type, situation, problem, action, point, is_completed)
+- Journal (id, user_id, entry_date, learned, did_well, improve)
+- PillarProgress (id, user_id, pillar, week, score)
+
+API Endpoints Needed:
+- POST /api/onboarding (save user data)
+- GET /api/user/:id/progress (fetch dashboard data)
+- POST /api/tasks/complete (mark daily task)
+- GET /api/pillar/:pillar/content (fetch pillar content)
+- POST /api/story/save (save user story)
+- GET /api/notifications/:user_id/schedule (get notification schedule)
+- POST /api/journal/save (save journal entry)
+
+Third-Party Integrations:
+- Calendar integration for event countdown
+- Camera access for outfit photos
+- Notes storage for journal
+- Optional: Spotify/Apple Music for curated classical/jazz playlists (ambient)
+
+OUTPUT REQUIREMENTS:
+- Full app structure with all screens and navigation flow
+- User flow diagram from onboarding to completion
+- Database schema with relationships
+- API documentation
+- Push notification schedule JSON
+- All content text for every screen (provided in this prompt)
+- Design system with color codes, typography specifications, and UI component library
+- Illustration guidelines for woodcut/engraving style artwork
+
+This app should feel like a private library in a European estate: dark wood, soft light, leather chairs, aged books with gold embossing. Quiet, warm, intelligent, and deeply comfortable. It welcomes the user but expects something of them.
