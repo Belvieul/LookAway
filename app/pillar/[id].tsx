@@ -16,11 +16,6 @@ import { Colors } from "@/constants/colors";
 import { PILLARS } from "@/constants/content";
 import { useApp } from "@/context/AppContext";
 import * as Haptics from "expo-haptics";
-import Animated, {
-  useSharedValue,
-  useAnimatedStyle,
-  withTiming,
-} from "react-native-reanimated";
 
 const PILLAR_GRADIENTS: Record<string, [string, string]> = {
   attractiveness: [Colors.navy, Colors.navyMid],
