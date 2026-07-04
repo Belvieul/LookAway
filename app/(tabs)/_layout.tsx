@@ -17,6 +17,10 @@ function NativeTabLayout() {
         <Icon sf={{ default: "books.vertical", selected: "books.vertical.fill" }} />
         <Label>Pillars</Label>
       </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="reading">
+        <Icon sf={{ default: "book", selected: "book.fill" }} />
+        <Label>Reading</Label>
+      </NativeTabs.Trigger>
       <NativeTabs.Trigger name="tools">
         <Icon sf={{ default: "mic", selected: "mic.fill" }} />
         <Label>Studio</Label>
@@ -76,6 +80,13 @@ function ClassicTabLayout() {
         options={{
           title: "Pillars",
           tabBarIcon: ({ color }) => <Ionicons name="library-outline" size={22} color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="reading"
+        options={{
+          title: "Reading",
+          tabBarIcon: ({ color }) => <Ionicons name="book-outline" size={22} color={color} />,
         }}
       />
       <Tabs.Screen

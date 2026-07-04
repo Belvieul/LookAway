@@ -1,0 +1,39 @@
+# --- Dependency & Environment Bloat ---
+node_modules/
+.expo/
+.git/
+.config/
+.agents/
+package-lock.json
+
+# --- Build & Output Folders ---
+dist/
+build/
+web-build/
+android/
+ios/
+bin/
+obj/
+
+# --- Sensitive/Secret Files ---
+.env*
+*.pem
+*.key
+certs/
+
+# --- Assets & Heavy Media ---
+# Claude doesn't need to "read" binary image data to clean your code
+assets/
+attached_assets/
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.svg
+*.mp4
+
+# --- Temp & Cache ---
+*.log
+.npm/
+.eslintcache
+patches/

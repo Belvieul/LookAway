@@ -47,7 +47,7 @@ function PillarProgressBar({
   );
 }
 
-function TaskItem({ task }: { task: typeof DAILY_TASKS[0] }) {
+function TaskItem({ task, streak }: { task: typeof DAILY_TASKS[0]; streak?: number }) {
   const { todayTasks, toggleTask } = useApp();
   const done = todayTasks[task.id] ?? false;
 
@@ -61,21 +61,34 @@ function TaskItem({ task }: { task: typeof DAILY_TASKS[0] }) {
       <View style={[styles.taskCheck, done && styles.taskCheckDone]}>
         {done && <Feather name="check" size={11} color={Colors.navy} />}
       </View>
-      <Text style={[styles.taskLabel, done && styles.taskLabelDone]}>
-        {task.label}
-      </Text>
+      <View style={styles.taskInfo}>
+        <Text style={[styles.taskLabel, done && styles.taskLabelDone]}>
+          {task.label}
+        </Text>
+        {streak !== undefined && streak > 0 && (
+          <View style={styles.streakBadge}>
+            <Feather name="zap" size={8} color={Colors.gold} />
+            <Text style={styles.streakText}>{streak} day{streak > 1 ? "s" : ""}</Text>
+          </View>
+        )}
+      </View>
     </Pressable>
   );
 }
 
 export default function HomeScreen() {
   const insets = useSafeAreaInsets();
-  const { profile, currentDay, daysUntilEvent, currentQuote, todayTasks } = useApp();
+  const { profile, currentDay, daysUntilEvent, currentQuote, todayTasks, habitStreaks } = useApp();
 
   const completedCount = Object.values(todayTasks).filter(Boolean).length;
   const totalCount = DAILY_TASKS.length;
 
   const firstName = profile?.name?.split(" ")[0] || "Gentleman";
+
+  const getStreakForTask = (taskId: string) => {
+    const streak = habitStreaks[taskId];
+    return streak?.currentStreak || 0;
+  };
 
   return (
     <View style={styles.container}>

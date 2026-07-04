@@ -47,6 +47,25 @@ export interface JournalEntry {
   improve: string;
 }
 
+export interface Book {
+  id: string;
+  title: string;
+  author: string;
+  status: 'want-to-read' | 'reading' | 'completed';
+  progress: number; // 0-100
+  notes?: string;
+  dateAdded: string;
+  dateCompleted?: string;
+}
+
+export interface HabitStreak {
+  taskId: string;
+  currentStreak: number;
+  bestStreak: number;
+  lastCompletedDate: string;
+  history: string[]; // Array of completed dates
+}
+
 interface AppContextValue {
   profile: UserProfile | null;
   isLoading: boolean;
@@ -55,6 +74,8 @@ interface AppContextValue {
   todayTasks: Record<string, boolean>;
   stories: Story[];
   journalEntries: JournalEntry[];
+  books: Book[];
+  habitStreaks: Record<string, HabitStreak>;
   currentQuote: { text: string; author: string };
   saveProfile: (profile: UserProfile) => Promise<void>;
   toggleTask: (taskId: string) => Promise<void>;
@@ -63,6 +84,9 @@ interface AppContextValue {
   markStoryTold: (storyId: string) => Promise<void>;
   deleteStory: (storyId: string) => Promise<void>;
   saveJournalEntry: (entry: JournalEntry) => Promise<void>;
+  addBook: (book: Book) => Promise<void>;
+  updateBook: (book: Book) => Promise<void>;
+  deleteBook: (bookId: string) => Promise<void>;
   clearAll: () => Promise<void>;
 }
 
@@ -73,6 +97,8 @@ const STORAGE_KEYS = {
   TASKS: '@eb_tasks',
   STORIES: '@eb_stories',
   JOURNAL: '@eb_journal',
+  BOOKS: '@eb_books',
+  STREAKS: '@eb_streaks',
 };
 
 function getTodayString(): string {
@@ -122,6 +148,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [todayTasks, setTodayTasks] = useState<Record<string, boolean>>({});
   const [stories, setStories] = useState<Story[]>([]);
   const [journalEntries, setJournalEntries] = useState<JournalEntry[]>([]);
+  const [books, setBooks] = useState<Book[]>([]);
+  const [habitStreaks, setHabitStreaks] = useState<Record<string, HabitStreak>>({});
 
   useEffect(() => {
     loadData();
@@ -129,11 +157,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   async function loadData() {
     try {
-      const [profileRaw, tasksRaw, storiesRaw, journalRaw] = await Promise.all([
+      const [profileRaw, tasksRaw, storiesRaw, journalRaw, booksRaw, streaksRaw] = await Promise.all([
         AsyncStorage.getItem(STORAGE_KEYS.PROFILE),
         AsyncStorage.getItem(STORAGE_KEYS.TASKS),
         AsyncStorage.getItem(STORAGE_KEYS.STORIES),
         AsyncStorage.getItem(STORAGE_KEYS.JOURNAL),
+        AsyncStorage.getItem(STORAGE_KEYS.BOOKS),
+        AsyncStorage.getItem(STORAGE_KEYS.STREAKS),
       ]);
 
       if (profileRaw) setProfile(JSON.parse(profileRaw));
@@ -157,6 +187,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
       if (storiesRaw) setStories(JSON.parse(storiesRaw));
       if (journalRaw) setJournalEntries(JSON.parse(journalRaw));
+      if (booksRaw) setBooks(JSON.parse(booksRaw));
+      if (streaksRaw) setHabitStreaks(JSON.parse(streaksRaw));
     } catch (e) {
       console.error('Error loading data:', e);
     } finally {
@@ -170,7 +202,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }
 
   async function toggleTask(taskId: string) {
-    const newTasks = { ...todayTasks, [taskId]: !todayTasks[taskId] };
+    const completing = !todayTasks[taskId];
+    const newTasks = { ...todayTasks, [taskId]: completing };
     setTodayTasks(newTasks);
 
     const today = getTodayString();
@@ -183,6 +216,29 @@ export function AppProvider({ children }: { children: ReactNode }) {
       allTasks.push({ date: today, tasks: newTasks });
     }
     await AsyncStorage.setItem(STORAGE_KEYS.TASKS, JSON.stringify(allTasks));
+
+    // Update habit streaks
+    if (completing) {
+      const existingStreak = habitStreaks[taskId];
+      const yesterday = new Date();
+      yesterday.setDate(yesterday.getDate() - 1);
+      const yesterdayStr = yesterday.toISOString().split('T')[0];
+
+      const newStreak: HabitStreak = {
+        taskId,
+        currentStreak: existingStreak
+          ? (existingStreak.lastCompletedDate === yesterdayStr ? existingStreak.currentStreak + 1 : 1)
+          : 1,
+        bestStreak: existingStreak
+          ? Math.max(existingStreak.bestStreak, existingStreak.currentStreak + 1)
+          : 1,
+        lastCompletedDate: today,
+        history: existingStreak ? [...existingStreak.history, today] : [today],
+      };
+
+      setHabitStreaks({ ...habitStreaks, [taskId]: newStreak });
+      await AsyncStorage.setItem(STORAGE_KEYS.STREAKS, JSON.stringify({ ...habitStreaks, [taskId]: newStreak }));
+    }
   }
 
   async function updatePillarScore(pillar: string, score: number) {
@@ -215,6 +271,24 @@ export function AppProvider({ children }: { children: ReactNode }) {
     await AsyncStorage.setItem(STORAGE_KEYS.JOURNAL, JSON.stringify(updated));
   }
 
+  async function addBook(book: Book) {
+    const updated = [book, ...books];
+    setBooks(updated);
+    await AsyncStorage.setItem(STORAGE_KEYS.BOOKS, JSON.stringify(updated));
+  }
+
+  async function updateBook(book: Book) {
+    const updated = books.map(b => b.id === book.id ? book : b);
+    setBooks(updated);
+    await AsyncStorage.setItem(STORAGE_KEYS.BOOKS, JSON.stringify(updated));
+  }
+
+  async function deleteBook(bookId: string) {
+    const updated = books.filter(b => b.id !== bookId);
+    setBooks(updated);
+    await AsyncStorage.setItem(STORAGE_KEYS.BOOKS, JSON.stringify(updated));
+  }
+
   async function clearAll() {
     await Promise.all(Object.values(STORAGE_KEYS).map(k => AsyncStorage.removeItem(k)));
     setProfile(null);
@@ -235,6 +309,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
     todayTasks,
     stories,
     journalEntries,
+    books,
+    habitStreaks,
     currentQuote,
     saveProfile,
     toggleTask,
@@ -243,8 +319,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
     markStoryTold,
     deleteStory,
     saveJournalEntry,
+    addBook,
+    updateBook,
+    deleteBook,
     clearAll,
-  }), [profile, isLoading, currentDay, daysUntilEvent, todayTasks, stories, journalEntries, currentQuote]);
+  }), [profile, isLoading, currentDay, daysUntilEvent, todayTasks, stories, journalEntries, books, habitStreaks, currentQuote]);
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 }
